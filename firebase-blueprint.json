@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "familyMember": {
+      "title": "Family Member",
+      "description": "Information about a member of the Syed family.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "description": "ID of the parent member. Null for root members." },
+        "name": { "type": "string" },
+        "birthDeath": { "type": "string" },
+        "spouse": { "type": "string" },
+        "bio": { "type": "string" },
+        "title": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "description": "UID of the user who last updated this member." }
+      },
+      "required": ["name"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "A user with administrative privileges (moderator).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["moderator", "admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "announcement": {
+      "title": "Announcement",
+      "description": "Family news, announcements, or upcoming events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["event", "news", "announcement"] },
+        "date": { "type": "string", "format": "date-time", "description": "Target date for events" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" }
+      },
+      "required": ["title", "content", "type"]
+    }
+  },
+  "firestore": {
+    "/familyMembers/{memberId}": {
+      "schema": "familyMember",
+      "description": "Collection of all family members."
+    },
+    "/admins/{userId}": {
+      "schema": "admin",
+      "description": "Collection of authorized moderators/admins."
+    },
+    "/announcements/{announcementId}": {
+      "schema": "announcement",
+      "description": "Collection of family events and news."
+    }
+  }
+}
